@@ -21,11 +21,8 @@ jobs:
         run: |
           mkdir -p www
           curl -L -o www/index.html https://sandbox-host-e5yfea.freebuff.site/
-      - name: Fetch Era assets
-        run: |
-          curl -L -o era-assets.zip https://sandbox-host-e5yfea.freebuff.site/era-assets.zip
-          mkdir -p www/era-assets
-          unzip -o era-assets.zip -d www/era-assets
+      - name: Fetch real game asset pack
+        run: node fetch-assets.js
       - name: Add Android
         run: npx cap add android
       - name: Sync
