@@ -9,13 +9,14 @@ function get(url){return new Promise((res,rej)=>{https.get(url,r=>{if(r.statusCo
     const name='part'+String(i).padStart(2,'0');
     let tries=0;
     for(;;){
-      try{const b=await get(BASE+name);parts.push(b);console.log('got',name,b.length);break;}
-      catch(e){ if(/ 404$/.test(e.message)){break;} if(++tries>=4) throw e; console.log('retry',name,e.message); }
+      try{const b=await get(BASE+name);if(!b.length||b[0]===0x3c){console.log('stop at',name);break;}parts.push(b);console.log('got',name,b.length);break;}
+      catch(e){ if(/ 404$/.test(e.message)){console.log('stop 404',name);break;} if(++tries>=4) throw e; console.log('retry',name,e.message); }
     }
   }
   if(!parts.length) throw new Error('no parts');
   const tgz='/tmp/game-files.tgz';
   fs.writeFileSync(tgz,Buffer.concat(parts));
+  execSync('gzip -t '+tgz,{stdio:'inherit'});
   fs.rmSync(OUT+'/game-files',{recursive:true,force:true});
   execSync('tar -xzf '+tgz+' -C '+OUT,{stdio:'inherit'});
   const n=execSync('find '+OUT+'/game-files -type f | wc -l').toString().trim();
