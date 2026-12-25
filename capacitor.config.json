@@ -1,0 +1,6 @@
+{
+  "appId": "com.sandbox.game",
+  "appName": "Sandbox",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
