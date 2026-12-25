@@ -17,6 +17,8 @@ jobs:
           java-version: 17
       - name: Install deps
         run: npm install
+      - name: Fetch game HTML
+        run: curl -L -o www/index.html https://sandbox-host-e5yfea-preview.freebuff.site/
       - name: Add Android
         run: npx cap add android
       - name: Sync
